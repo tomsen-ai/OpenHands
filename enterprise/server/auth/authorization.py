@@ -93,6 +93,9 @@ class Permission(str, Enum):
     # Organization Conversations (Admin/Owner only)
     VIEW_ORG_CONVERSATIONS = 'view_org_conversations'
 
+    # User provisioning (create new Keycloak/OpenHands users directly in an org)
+    PROVISION_USER = 'provision_user'
+
 
 class RoleName(str, Enum):
     """Role names used in the system."""
@@ -133,6 +136,8 @@ ROLE_PERMISSIONS: dict[RoleName, frozenset[Permission]] = {
             Permission.MANAGE_AUTOMATIONS,
             # Organization Conversations (Admin/Owner only)
             Permission.VIEW_ORG_CONVERSATIONS,
+            # User provisioning
+            Permission.PROVISION_USER,
         ]
     ),
     RoleName.ADMIN: frozenset(
@@ -160,6 +165,8 @@ ROLE_PERMISSIONS: dict[RoleName, frozenset[Permission]] = {
             Permission.MANAGE_AUTOMATIONS,
             # Organization Conversations (Admin/Owner only)
             Permission.VIEW_ORG_CONVERSATIONS,
+            # User provisioning
+            Permission.PROVISION_USER,
         ]
     ),
     RoleName.MEMBER: frozenset(
